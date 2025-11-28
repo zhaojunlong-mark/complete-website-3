@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <!-- <img src="images/AdobeStock_261497775.jpeg" alt="Logo" style="height: 350px;"> -->
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About us</a></li>
+                <li><a href="book.html">Book</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Book Your Appointment</h1>
+        <div class="card">
+            <p>Schedule your visit with our dental experts today!</p >
+            <!-- <form action="https://formspree.io/f/your-email" method="POST">
+                <input type="text" name="name" placeholder="Your Name" required style="width:100%; padding:0.8rem; margin:0.5rem 0; border-radius:5px; border:none;">
+                <input type="date" name="date" required style="width:100%; padding:0.8rem; margin:0.5rem 0; border-radius:5px; border:none;">
+                <textarea name="notes" placeholder="Any Notes" rows="4" style="width:100%; padding:0.8rem; margin:0.5rem 0; border-radius:5px; border:none;"></textarea>
+                <button type="submit">Submit Booking</button>
+            </form> -->
+            <form id="bookingForm" action="https://formspree.io/f/your-email" method="POST">
+                <input class="form-field" type="text" name="name" placeholder="Full name" required>
+                <input class="form-field" type="email" name="email" placeholder="Email address" required>
+                <input class="form-field" type="tel" name="phone" placeholder="Phone Number" required>
+                <select class="form-field" name="appointmentType" required>
+                    <option value="">Select Appointment Type</option>
+                    <option value="checkup">Routine Check-Up</option>
+                    <option value="orthodontics">Orthodontics</option>
+                    <option value="pediatric">Children's Visit</option>
+                    <option value="emergency">Emergency</option>
+                </select>
+                <input class="form-field" type="date" name="date" required>
+                <textarea class="form-field" name="notes" placeholder="Additional Notes (optional)" rows="4"></textarea>
+                <button type="submit" class="btn-primary">Submit Booking</button>
+            </form>
+        </div>
+    </main>
+    <script>
+        const form = document.getElementById("bookingForm");
+
+        form.addEventListener('submit', function(event) {
+            let valid = true;
+
+            const phone = form.phone.value.replace(/\D/g, '');
+            if (phone.length !== 11 || !/^\d+$/.test(phone)) {
+                alert(form.phone, 'Please enter an 11-digit phone number.');
+                valid = false;
+            }
+            
+            if(!valid) {
+                event.preventDefault();
+            }
+        })
+    </script>
+</body>
+</html>
